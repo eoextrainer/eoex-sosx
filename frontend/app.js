@@ -40,6 +40,10 @@ const passwordInput = document.getElementById("passwordInput");
 const moduleCount = document.getElementById("moduleCount");
 const groupCount = document.getElementById("groupCount");
 const featureCount = document.getElementById("featureCount");
+const adminModuleCount = document.getElementById("adminModuleCount");
+const boardRequestCount = document.getElementById("boardRequestCount");
+const communityGroupCount = document.getElementById("communityGroupCount");
+const workspaceTabs = document.getElementById("workspaceTabs");
 
 const API_BASE = "http://localhost:8000/api/v1";
 
@@ -116,10 +120,28 @@ async function refreshMetrics() {
     featureCount.textContent = Array.isArray(featureRequests)
       ? featureRequests.length
       : "--";
+    if (adminModuleCount) {
+      adminModuleCount.textContent = moduleCount.textContent;
+    }
+    if (boardRequestCount) {
+      boardRequestCount.textContent = featureCount.textContent;
+    }
+    if (communityGroupCount) {
+      communityGroupCount.textContent = groupCount.textContent;
+    }
   } catch (error) {
     moduleCount.textContent = "--";
     groupCount.textContent = "--";
     featureCount.textContent = "--";
+    if (adminModuleCount) {
+      adminModuleCount.textContent = "--";
+    }
+    if (boardRequestCount) {
+      boardRequestCount.textContent = "--";
+    }
+    if (communityGroupCount) {
+      communityGroupCount.textContent = "--";
+    }
   }
 }
 
@@ -200,3 +222,17 @@ themeSelect.addEventListener("change", (event) => {
   const theme = themes[Number(event.target.value) || 0];
   setTheme(theme);
 });
+
+if (workspaceTabs) {
+  workspaceTabs.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!target.classList.contains("tab")) return;
+    const tab = target.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.classList.toggle("active", button.getAttribute("data-tab") === tab);
+    });
+    document.querySelectorAll(".workspace__panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.getAttribute("data-panel") === tab);
+    });
+  });
+}

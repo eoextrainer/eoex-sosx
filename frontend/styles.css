@@ -178,6 +178,53 @@ button {
   color: var(--theme-muted);
 }
 
+.workspace__header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-bg);
+  color: var(--theme-muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab.active {
+  background: linear-gradient(140deg, var(--theme-accent), var(--theme-accent-2));
+  color: white;
+  border-color: transparent;
+}
+
+.workspace__panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workspace__panel.active {
+  display: flex;
+}
+
+@media (min-width: 900px) {
+  .workspace__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 .grid {
   display: grid;
   gap: 12px;

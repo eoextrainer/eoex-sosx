@@ -86,6 +86,77 @@
             <li>Community users engage via profiles, teams, and activity.</li>
           </ul>
         </section>
+
+        <section class="card workspace" id="workspace">
+          <div class="workspace__header">
+            <h2>User Workspace</h2>
+            <div class="tabs" id="workspaceTabs" role="tablist">
+              <button class="tab active" data-tab="admin" role="tab">Admin</button>
+              <button class="tab" data-tab="board" role="tab">Board</button>
+              <button class="tab" data-tab="community" role="tab">Community</button>
+            </div>
+          </div>
+          <div class="workspace__panel active" data-panel="admin" role="tabpanel">
+            <h3>Admin Control Center</h3>
+            <p class="muted">
+              Manage modules, permissions, and platform governance across all communities.
+            </p>
+            <div class="grid">
+              <div class="metric">
+                <span>Modules enabled</span>
+                <strong id="adminModuleCount">--</strong>
+              </div>
+              <div class="metric">
+                <span>Roles managed</span>
+                <strong>4</strong>
+              </div>
+              <div class="metric">
+                <span>Security checks</span>
+                <strong>Live</strong>
+              </div>
+            </div>
+          </div>
+          <div class="workspace__panel" data-panel="board" role="tabpanel">
+            <h3>Board Operations</h3>
+            <p class="muted">
+              Moderate community communications, curate initiatives, and steer feature polling.
+            </p>
+            <div class="grid">
+              <div class="metric">
+                <span>Feature requests</span>
+                <strong id="boardRequestCount">--</strong>
+              </div>
+              <div class="metric">
+                <span>Team dashboards</span>
+                <strong>Ready</strong>
+              </div>
+              <div class="metric">
+                <span>Gamification</span>
+                <strong>On</strong>
+              </div>
+            </div>
+          </div>
+          <div class="workspace__panel" data-panel="community" role="tabpanel">
+            <h3>Community Hub</h3>
+            <p class="muted">
+              Keep profiles current, engage in teams, and track activity performance.
+            </p>
+            <div class="grid">
+              <div class="metric">
+                <span>Teams joined</span>
+                <strong id="communityGroupCount">--</strong>
+              </div>
+              <div class="metric">
+                <span>Profile status</span>
+                <strong>Complete</strong>
+              </div>
+              <div class="metric">
+                <span>Activity score</span>
+                <strong>88%</strong>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
