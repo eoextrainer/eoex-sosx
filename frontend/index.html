@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EOEX-SOSX Community Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div class="brand">
+          <div class="brand__logo">EOEX</div>
+          <div class="brand__meta">
+            <h1>EOEX-SOSX</h1>
+            <p>Community Platform</p>
+          </div>
+        </div>
+        <div class="theme-controls">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect" aria-label="Theme selector"></select>
+          <div class="clock" id="clock"></div>
+        </div>
+      </header>
+
+      <main class="app__main">
+        <section class="card login-card">
+          <h2>Sign in</h2>
+          <p class="muted">Credentials are verified on every change.</p>
+          <form id="loginForm">
+            <label>
+              Email
+              <input type="email" name="email" id="emailInput" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" id="passwordInput" placeholder="••••••••" required />
+            </label>
+            <button type="submit">Login</button>
+            <div class="status" id="loginStatus"></div>
+          </form>
+          <div class="divider"></div>
+          <h3>Test credentials</h3>
+          <div class="credentials">
+            <div>
+              <strong>Admin</strong>
+              <p>admin@eoex.local</p>
+              <p>ChangeMe123!</p>
+            </div>
+            <div>
+              <strong>Board</strong>
+              <p>board@eoex.local</p>
+              <p>BoardPass123!</p>
+            </div>
+            <div>
+              <strong>Community</strong>
+              <p>community@eoex.local</p>
+              <p>Community123!</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Platform Snapshot</h2>
+          <div class="grid">
+            <div class="metric">
+              <span>Active Modules</span>
+              <strong id="moduleCount">--</strong>
+            </div>
+            <div class="metric">
+              <span>Groups</span>
+              <strong id="groupCount">--</strong>
+            </div>
+            <div class="metric">
+              <span>Feature Requests</span>
+              <strong id="featureCount">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Community Focus</h2>
+          <ul class="list">
+            <li>Admin layer controls modules, permissions, and governance.</li>
+            <li>Board layer moderates, curates, and steers feature voting.</li>
+            <li>Community users engage via profiles, teams, and activity.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
